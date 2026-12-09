@@ -65,15 +65,6 @@ runs:
       run: aqt list-qt windows desktop --arch ${{inputs.qt_version}}
       shell: bash
 
-    - name: MinGW-specific stuff
-      if: inputs.qt_arch == 'win64_mingw'
-      run: |
-        QT_DIR="$(dirname "${QT_ROOT_DIR}")"
-        CMAKE_BIN="${QT_DIR}/mingw_64/bin/qt-cmake.bat"
-        chmod +x "${CMAKE_BIN}"
-        echo CMAKE_BIN="${CMAKE_BIN}" >> "$GITHUB_ENV"
-      shell: bash
-
     - name: WASM-specific stuff
       if: inputs.qt_arch == 'wasm_singlethread'
       run: |
