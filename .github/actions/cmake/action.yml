@@ -4,7 +4,7 @@ inputs:
   qt_version:
     description: "Specify Qt version to use"
     required: true
-    default: "6.10.2"
+    default: "6.12.1"
   qt_arch:
     description: "Specify Qt arch to use"
     default: "linux_gcc_64"
@@ -45,7 +45,7 @@ runs:
 
     # Qt
     - name: Install Qt
-      uses: Kidev/install-qt-action@v5 # Needed for WASM
+      uses: jurplel/install-qt-action@v4
       with:
         cache: true
         aqtversion: ">=3.2.0"
@@ -56,14 +56,13 @@ runs:
         modules: ${{inputs.qt_modules}}
         target: ${{inputs.qt_target}}
         extra: --autodesktop
+        # Needed for Qt 6.11
+        aqtsource: git+https://github.com/miurahr/aqtinstall.git@75ea7944aeac985e226df0a882cd5b3470e51a97
 
-    - name: MinGW-specific stuff
+    - name: List Windows Qt architectures
       if: inputs.qt_arch == 'win64_mingw'
-      run: |
-        QT_DIR="$(dirname "${QT_ROOT_DIR}")"
-        CMAKE_BIN="${QT_DIR}/mingw_64/bin/qt-cmake.bat"
-        chmod +x "${CMAKE_BIN}"
-        echo CMAKE_BIN="${CMAKE_BIN}" >> "$GITHUB_ENV"
+      continue-on-error: true
+      run: aqt list-qt windows desktop --arch ${{inputs.qt_version}}
       shell: bash
 
     - name: WASM-specific stuff
