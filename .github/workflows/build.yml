@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       emsdk_cache_dir: emsdk-cache
-      emscripten_version: 4.0.7
+      emscripten_version: 5.0.5
     strategy:
       fail-fast: false
       matrix:
@@ -69,7 +69,7 @@ jobs:
         uses: ./.github/actions/cmake
         with:
           use_qt6: ${{ matrix.use_qt6 || 'ON' }}
-          qt_version: ${{ matrix.qt_version || '6.10.1' }}
+          qt_version: ${{ matrix.qt_version || '6.12.1' }}
           qt_arch: ${{ matrix.qt_arch }}
           qt_target: ${{ matrix.qt_target || 'desktop' }}
           qt_modules: ${{ matrix.qt_modules || '' }}
@@ -274,8 +274,8 @@ jobs:
       - name: Setup MinGW cache
         uses: actions/cache@v6
         with:
-          key: x86_64-13.1.0-release-posix-seh-msvcrt-rt_v11-rev1.7z
-          path: ${{github.workspace}}/x86_64-13.1.0-release-posix-seh-msvcrt-rt_v11-rev1.7z
+          key: x86_64-16.2.0-release-posix-seh-msvcrt-rt_v14-rev1.7z
+          path: ${{github.workspace}}/x86_64-16.2.0-release-posix-seh-msvcrt-rt_v14-rev1.7z
 
       - name: Install MinGW
         # WinMain apps fail to link with the default MinGW compiler on GH actions. I suspect it is because Qt (since
@@ -283,9 +283,9 @@ jobs:
         # version which might make things even less compatible. I don't know the exact reasoning. This works, and that's
         # all that matters for me.
         run: |
-          MINGW_FILE_NAME='x86_64-13.1.0-release-posix-seh-msvcrt-rt_v11-rev1.7z'
+          MINGW_FILE_NAME='x86_64-16.2.0-release-posix-seh-msvcrt-rt_v14-rev1.7z'
           if ! [[ -f '${{github.workspace}}'/"$MINGW_FILE_NAME" ]]; then
-            curl -L "https://github.com/niXman/mingw-builds-binaries/releases/download/13.1.0-rt_v11-rev1/$MINGW_FILE_NAME" -o '${{github.workspace}}'/"$MINGW_FILE_NAME"
+            curl -L "https://github.com/niXman/mingw-builds-binaries/releases/download/16.2.0-rt_v14-rev1/$MINGW_FILE_NAME" -o '${{github.workspace}}'/"$MINGW_FILE_NAME"
           fi
           7z x '${{github.workspace}}'/"$MINGW_FILE_NAME"
           echo 'CC=${{github.workspace}}/mingw64/bin/gcc.exe' >> "$GITHUB_ENV"
