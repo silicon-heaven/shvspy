@@ -214,7 +214,7 @@ jobs:
           submodules: true
 
       - name: ccache
-        uses: hendrikmuhs/ccache-action@v1.2.25
+        uses: hendrikmuhs/ccache-action@v1.2.27
         with:
           key: ${{ github.workflow }}-${{ github.job }}-${{ matrix.id }}
           max-size: 50M
@@ -399,7 +399,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
         with:
           nix_path: nixpkgs=channel:nixos-unstable
 
