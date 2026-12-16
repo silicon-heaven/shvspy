@@ -320,7 +320,6 @@ shv::iotqt::rpc::ClientConnection *ShvBrokerNodeItem::clientConnection()
 			auto err_msg = QString::fromStdString(err.toString());
 			onBrokerLoginError(err_msg);
 		});
-		connect(m_rpcConnection, &shv::iotqt::rpc::ClientConnection::socketError, this, &ShvBrokerNodeItem::close);
 	}
 	return m_rpcConnection;
 }
