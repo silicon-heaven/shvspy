@@ -1,3 +1,3 @@
 #pragma once
 
-#define APP_VERSION "1.16.37"
+#define APP_VERSION "1.16.38"
